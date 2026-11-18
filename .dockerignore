@@ -1,12 +1,5 @@
-.git
-.gitignore
-.github
-bin/
-*.md
-*.log
-.mvn/
-mvnw
-mvnw.cmd
-.idea/
-*.iml
-.DS_Store
+# Whitelist: alles ausschließen, nur die Dateien zulassen, die das Dockerfile kopiert.
+# Neue Dateien (.env, Keys, Logs, IDE-Settings) landen so nie im Build-Kontext.
+*
+!target/serviceregistry-*.jar
+!bootstrap.properties

@@ -1,6 +1,7 @@
 FROM eclipse-temurin:25-jre-noble
 VOLUME /tmp
-COPY target/serviceregistry-*.jar app.jar
-ADD bootstrap.properties bootstrap.properties
+COPY target/serviceregistry-*.jar /app.jar
+COPY bootstrap.properties /bootstrap.properties
 EXPOSE 8761
-ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/app.jar"]
+USER 1000
+ENTRYPOINT ["java","-jar","/app.jar"]
