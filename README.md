@@ -1,5 +1,5 @@
 # ServiceRegistry [DEPRECATED]
-Spring Framework based Service Registry - DO NOT USE THIS ANY LONGER
+Spring Framework based Service Registry. It runs a Netflix Eureka server with Spring Cloud (Spring Boot 4.1, Java 25) on port 8761. DO NOT USE THIS ANY LONGER.
 
 Based on https://projects.spring.io/spring-cloud/ and https://github.com/spring-cloud-samples/eureka.
 
@@ -20,8 +20,8 @@ Defining all available Eureka Instances.
 ### Windows
 java -jar target\serviceregistry-0.1.1-SNAPSHOT.jar
 
-### Linux (service enabled)
-./target/serviceregistry-0.1.1-SNAPSHOT.jar start
+### Linux
+java -jar target/serviceregistry-0.1.1-SNAPSHOT.jar
 
 ## Docker build
 docker build -t serviceregistry:latest .
@@ -29,7 +29,7 @@ docker build -t serviceregistry:latest .
 ## Docker run
 docker run --name serviceregistry -m 512M -d -p 8761:8761 -v /tmp:/tmp -e DOCKERHOST=$DOCKERHOST -e EUREKA_ZONE=http://$DOCKERHOST:8761/eureka/ serviceregistry:latest
 
-## Docher Hub
+## Docker Hub
 https://hub.docker.com/repository/docker/wlanboy/serviceregistry
 
 ## Check Service Registry
